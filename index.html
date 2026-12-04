@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY ROOM ✿ Start Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-layer" class="bg-layer" aria-hidden="true"></div>
+  <div id="bg-overlay" class="bg-overlay" aria-hidden="true"></div>
+  <!-- 클릭 시 별 파티클 레이어 -->
+  <div id="sparkle-layer" class="sparkle-layer" aria-hidden="true"></div>
+
+  <!-- 떠다니는 방 안의 오브젝트: 나비 -->
+  <div class="room-decor butterfly-wrap">
+    <div id="butterfly-bubble" class="speech-bubble hidden" role="status"></div>
+    <button id="butterfly-btn" class="decor-btn butterfly-btn" type="button" aria-label="나비 누르기" title="나비를 눌러보세요!">
+      <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+        <g class="wing-left">
+          <path d="M31 31 C18 12, 4 16, 10 31 C14 39, 25 37, 31 33 Z" fill="#ffd6e0" stroke="#4a3b34" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M31 34 C20 36, 12 46, 20 52 C27 56, 31 46, 31 36 Z" fill="#ffe8a3" stroke="#4a3b34" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="18" cy="27" r="3" fill="#fff"/>
+        </g>
+        <g class="wing-right">
+          <path d="M33 31 C46 12, 60 16, 54 31 C50 39, 39 37, 33 33 Z" fill="#ffd6e0" stroke="#4a3b34" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M33 34 C44 36, 52 46, 44 52 C37 56, 33 46, 33 36 Z" fill="#ffe8a3" stroke="#4a3b34" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="46" cy="27" r="3" fill="#fff"/>
+        </g>
+        <ellipse cx="32" cy="35" rx="2.6" ry="9" fill="#4a3b34"/>
+        <path d="M30 27 Q26 19 23 20" fill="none" stroke="#4a3b34" stroke-width="2" stroke-linecap="round"/>
+        <path d="M34 27 Q38 19 41 20" fill="none" stroke="#4a3b34" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 방 바닥 구석의 오브젝트: 강아지 -->
+  <div class="room-decor puppy-wrap">
+    <div id="puppy-bubble" class="speech-bubble hidden" role="status"></div>
+    <button id="puppy-btn" class="decor-btn puppy-btn" type="button" aria-label="강아지 쓰다듬기" title="강아지를 눌러보세요!">
+      <svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true">
+        <!-- 몸통 -->
+        <ellipse cx="40" cy="58" rx="20" ry="15" fill="#fff7e8" stroke="#4a3b34" stroke-width="2.5"/>
+        <!-- 꼬리 -->
+        <path class="puppy-tail" d="M58 55 Q69 48 66 40" fill="none" stroke="#4a3b34" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- 귀 -->
+        <ellipse cx="22" cy="33" rx="7" ry="13" transform="rotate(18 22 33)" fill="#e7c39c" stroke="#4a3b34" stroke-width="2.5"/>
+        <ellipse cx="58" cy="33" rx="7" ry="13" transform="rotate(-18 58 33)" fill="#e7c39c" stroke="#4a3b34" stroke-width="2.5"/>
+        <!-- 얼굴 -->
+        <circle cx="40" cy="34" r="18" fill="#fff7e8" stroke="#4a3b34" stroke-width="2.5"/>
+        <!-- 볼터치 -->
+        <ellipse cx="29" cy="38" rx="3.8" ry="2.2" fill="#ffb8c9" opacity="0.8"/>
+        <ellipse cx="51" cy="38" rx="3.8" ry="2.2" fill="#ffb8c9" opacity="0.8"/>
+        <!-- 눈 -->
+        <circle cx="33" cy="33" r="2.3" fill="#4a3b34"/>
+        <circle cx="47" cy="33" r="2.3" fill="#4a3b34"/>
+        <!-- 코 & 입 -->
+        <ellipse cx="40" cy="37" rx="2.8" ry="2" fill="#4a3b34"/>
+        <path d="M36.5 40.5 Q40 43.5 43.5 40.5" fill="none" stroke="#4a3b34" stroke-width="2" stroke-linecap="round"/>
+        <!-- 발 -->
+        <ellipse cx="31" cy="69" rx="5.5" ry="3.8" fill="#fff7e8" stroke="#4a3b34" stroke-width="2.3"/>
+        <ellipse cx="49" cy="69" rx="5.5" ry="3.8" fill="#fff7e8" stroke="#4a3b34" stroke-width="2.3"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 상단 방 문패 & 컨트롤 -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <div class="room-sign">
+        <span class="room-dot"></span>
+        <span id="room-title-label" class="room-title-label">MY ROOM ✿</span>
+      </div>
+      <span class="shortcut-hint" title="아무 곳이나 클릭하면 별이 반짝여요! '/' 키로 바로 검색">
+        ✦ 빈 곳 클릭 시 별 반짝 · <kbd>/</kbd> 검색
+      </span>
+    </div>
+    <div class="top-bar-right">
+      <button id="theme-toggle" class="pill-btn" type="button" aria-label="낮/밤 모드 전환" title="낮/밤 모드 전환">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">밤</span>
+      </button>
+      <button id="settings-open" class="pill-btn" type="button" aria-label="방 꾸미기 설정 열기" title="방 꾸미기">
+        <span>🎀</span>
+        <span>방 꾸미기</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 시계 & 인사말 (방 안의 탁상시계 + 말풍선) -->
+    <section class="hero" aria-label="시간 및 인사말">
+      <div class="clock-window">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot pink"></span>
+          <span class="dot yellow"></span>
+          <span class="dot mint"></span>
+          <span class="window-caption">TODAY'S CLOCK</span>
+        </div>
+        <div class="clock-body">
+          <time id="clock" class="clock" title="클릭하여 12/24시간 전환">00:00</time>
+          <p id="date-display" class="date-display"></p>
+        </div>
+      </div>
+      <div class="greeting-bubble">
+        <h1 id="greeting" class="greeting"></h1>
+      </div>
+    </section>
+
+    <!-- 검색창 위 날씨 정보 + 통합 검색창 -->
+    <section class="search-section" aria-label="날씨 및 통합 검색">
+      <div id="weather-window" class="weather-bar" aria-label="오늘의 날씨">
+        <div class="weather-bar-left">
+          <span id="weather-emoji" class="weather-emoji" aria-hidden="true">🌤️</span>
+          <span id="weather-temp" class="weather-temp">--°</span>
+          <span id="weather-city-label" class="weather-city-pill">SEOUL</span>
+        </div>
+        <div class="weather-bar-center">
+          <span id="weather-desc" class="weather-desc">날씨 불러오는 중...</span>
+          <span id="weather-meta" class="weather-meta"></span>
+        </div>
+        <button id="weather-refresh" class="mini-refresh-btn" type="button" title="날씨 새로고침" aria-label="날씨 새로고침">↻</button>
+      </div>
+
+      <form id="search-form" class="search-form" autocomplete="off">
+        <label for="search-engine" class="sr-only">검색 엔진 선택</label>
+        <select id="search-engine" class="search-engine" aria-label="검색 엔진">
+          <option value="google">Google</option>
+          <option value="naver">Naver</option>
+          <option value="youtube">YouTube</option>
+          <option value="github">GitHub</option>
+          <option value="perplexity">Perplexity</option>
+        </select>
+        <label for="search-input" class="sr-only">검색어 입력</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="text"
+          placeholder="무엇이 궁금한가요? ( / 키로 바로 입력 )"
+          spellcheck="false"
+        />
+        <button class="search-submit" type="submit" aria-label="검색">
+          <span>🔍</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 빠른 링크 (스티커 보드) -->
+    <section class="card board-card links-section" aria-label="빠른 링크">
+      <div class="tape tape-left" aria-hidden="true"></div>
+      <div class="tape tape-right" aria-hidden="true"></div>
+      <div class="section-header">
+        <div class="title-with-badge">
+          <span class="section-emoji" aria-hidden="true">📌</span>
+          <h2 class="section-title">자주 가는 곳</h2>
+        </div>
+        <button id="add-link-btn" class="chip-btn" type="button">+ 스티커 추가</button>
+      </div>
+      <div id="links-grid" class="links-grid"></div>
+    </section>
+
+    <!-- 오늘의 할 일 & 빠른 메모 -->
+    <section id="widgets-grid" class="widgets-grid">
+      <!-- 할 일 (노트 체크리스트) -->
+      <div id="todo-card" class="card notebook-card widget-card" aria-label="오늘의 할 일">
+        <div class="section-header">
+          <div class="title-with-badge">
+            <span class="section-emoji" aria-hidden="true">📝</span>
+            <h2 class="section-title">오늘의 할 일</h2>
+            <span id="todo-count" class="badge">0</span>
+          </div>
+          <button id="clear-completed-btn" class="text-btn subtle" type="button">완료 정리</button>
+        </div>
+        <form id="todo-form" class="todo-form" autocomplete="off">
+          <input
+            id="todo-input"
+            class="todo-input"
+            type="text"
+            placeholder="오늘 할 일을 적어두고 Enter..."
+            maxlength="120"
+          />
+          <button class="btn-small" type="submit">추가</button>
+        </form>
+        <ul id="todo-list" class="todo-list"></ul>
+        <p id="todo-empty" class="empty-state">아직 할 일이 없어요. 여유로운 하루 보내세요 ☁️</p>
+      </div>
+
+      <!-- 빠른 메모 (버터 포스트잇) -->
+      <div id="memo-card" class="card postit-card widget-card" aria-label="빠른 메모">
+        <div class="tape tape-center" aria-hidden="true"></div>
+        <div class="section-header">
+          <div class="title-with-badge">
+            <span class="section-emoji" aria-hidden="true">💌</span>
+            <h2 class="section-title">작은 메모장</h2>
+          </div>
+          <span id="memo-status" class="status-text">자동 저장됨 ✦</span>
+        </div>
+        <textarea
+          id="memo-textarea"
+          class="memo-textarea"
+          placeholder="떠오르는 생각, 보고 싶은 영화, 짧은 일기를 적어두세요..."
+        ></textarea>
+      </div>
+    </section>
+  </main>
+
+  <!-- 링크 추가/수정 모달 -->
+  <div id="link-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="link-modal-title">
+    <div class="modal-backdrop" data-close="link-modal"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="link-modal-title">스티커 링크 추가</h3>
+        <button class="icon-btn small" type="button" data-close="link-modal" aria-label="닫기">✕</button>
+      </div>
+      <form id="link-form" class="modal-form">
+        <input type="hidden" id="link-id" />
+        <div class="form-group">
+          <label for="link-title">이름</label>
+          <input id="link-title" type="text" placeholder="예: YouTube" required maxlength="30" />
+        </div>
+        <div class="form-group">
+          <label for="link-url">URL</label>
+          <input id="link-url" type="text" placeholder="예: https://youtube.com" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" data-close="link-modal">취소</button>
+          <button type="submit" class="btn primary">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 방 꾸미기 설정 모달 -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-backdrop" data-close="settings-modal"></div>
+    <div class="modal-content settings-content">
+      <div class="modal-header">
+        <h3 id="settings-modal-title">🎀 내 방 꾸미기</h3>
+        <button class="icon-btn small" type="button" data-close="settings-modal" aria-label="닫기">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="form-group">
+          <label for="setting-name">방 주인 이름 (문패 & 인사말)</label>
+          <input id="setting-name" type="text" placeholder="예: 민민 (비워두면 MY ROOM)" maxlength="20" />
+        </div>
+
+        <div class="form-group">
+          <label for="setting-city">날씨 도시 (영문명 권장)</label>
+          <input id="setting-city" type="text" placeholder="예: Seoul, Busan, Jeju" maxlength="40" />
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <span>24시간제 시계 사용</span>
+            <input id="setting-24h" type="checkbox" />
+          </label>
+          <label class="toggle-item">
+            <span>창밖 날씨 창문 표시</span>
+            <input id="setting-show-weather" type="checkbox" />
+          </label>
+          <label class="toggle-item">
+            <span>검색 및 링크를 새 탭에서 열기</span>
+            <input id="setting-newtab" type="checkbox" />
+          </label>
+          <label class="toggle-item">
+            <span>오늘의 할 일 노트 표시</span>
+            <input id="setting-show-todo" type="checkbox" />
+          </label>
+          <label class="toggle-item">
+            <span>작은 메모장 포스트잇 표시</span>
+            <input id="setting-show-memo" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>벽지 테마</label>
+          <div id="bg-presets" class="bg-presets">
+            <button type="button" class="bg-swatch" data-bg="default">크림 그리드</button>
+            <button type="button" class="bg-swatch" data-bg="peach">복숭아 방</button>
+            <button type="button" class="bg-swatch" data-bg="sky">하늘 구름</button>
+            <button type="button" class="bg-swatch" data-bg="mint">민트 초코</button>
+            <button type="button" class="bg-swatch" data-bg="starry">별빛 밤</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="setting-bg-url">나만의 배경 이미지 URL (선택)</label>
+          <div class="input-row">
+            <input id="setting-bg-url" type="url" placeholder="https://example.com/wallpaper.jpg" />
+            <button id="clear-bg-url" type="button" class="btn secondary small">지우기</button>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-group">
+          <label>방 데이터 백업 및 복원</label>
+          <div class="data-actions">
+            <button id="export-btn" type="button" class="btn secondary">JSON 내보내기</button>
+            <button id="import-btn" type="button" class="btn secondary">JSON 불러오기</button>
+            <input id="import-file" type="file" accept="application/json" class="hidden" />
+            <button id="reset-btn" type="button" class="btn danger">초기화</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 우측 챗봇 패널 (KYUNGMIN ROOM 스타일) -->
+  <aside id="chat-panel" class="chat-panel" aria-label="AI 챗봇">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <span class="dot pink" aria-hidden="true"></span>
+        <span class="dot yellow" aria-hidden="true"></span>
+        <span class="dot mint" aria-hidden="true"></span>
+        <h2 class="chat-title">ROOM BOT ✿</h2>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chat-clear-btn" class="chat-head-btn" type="button" title="대화 비우기" aria-label="대화 비우기">🗑️</button>
+        <button id="chat-close-btn" class="chat-head-btn" type="button" title="챗봇 접기" aria-label="챗봇 접기">—</button>
+      </div>
+    </div>
+    <div class="chat-model-bar">
+      <span class="chat-model-badge">✦ openrouter/free (무료 자동)</span>
+    </div>
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <label for="chat-input" class="sr-only">챗봇에게 메시지 입력</label>
+      <textarea
+        id="chat-input"
+        class="chat-input"
+        rows="1"
+        placeholder="무엇이든 물어보세요... (Enter 전송)"
+        maxlength="2000"
+      ></textarea>
+      <button id="chat-send-btn" class="chat-send-btn" type="submit" aria-label="전송">전송</button>
+    </form>
+  </aside>
+
+  <!-- 챗봇 접혔을 때 우측 하단 열기 버튼 -->
+  <button id="chat-fab" class="chat-fab hidden" type="button" aria-label="챗봇 열기" title="ROOM BOT 열기">
+    <span>💬</span>
+    <span>ROOM BOT</span>
+  </button>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
